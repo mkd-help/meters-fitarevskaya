@@ -15,7 +15,6 @@ body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:#2a2420;c
 .form-group{margin-bottom:18px}
 .form-label{display:block;font-size:14px;font-weight:600;margin-bottom:8px;color:#e0dcd8}
 .form-label .req{color:#ff6b6b;margin-left:2px}
-.form-label .hint{color:#888;font-weight:400;font-size:12px;margin-left:4px;display:block;margin-top:2px}
 select,input[type="text"],input[type="date"]{width:100%;padding:12px 14px;background:#2a2420;border:1px solid #4a4540;border-radius:8px;color:#fff;font-size:16px;outline:none;-webkit-appearance:none;appearance:none;font-family:inherit}
 select:focus,input:focus{border-color:#ff9800}
 select option{background:#2a2420;color:#fff}
@@ -25,7 +24,6 @@ input.error{border-color:#ff6b6b;background:#3a2020}
 .meters-grid{display:grid;grid-template-columns:1fr;gap:14px}
 .meter-item{background:#2a2420;border:1px solid #4a4540;border-radius:10px;padding:14px}
 .meter-item label{display:block;font-size:14px;font-weight:600;margin-bottom:6px;color:#fff}
-.meter-item label .hint{color:#888;font-weight:400;font-size:12px;display:block;margin-top:2px}
 .meter-item input{width:100%;padding:10px 12px;background:#1e1a16;border:1px solid #4a4540;border-radius:6px;color:#fff;font-size:16px;outline:none}
 .meter-item input:focus{border-color:#ff9800}
 .meter-item input.error{border-color:#ff6b6b;background:#3a2020}
@@ -40,12 +38,10 @@ input.error{border-color:#ff6b6b;background:#3a2020}
 .btn-back{background:#ff9800;color:#1a1410;margin-top:10px}
 .hidden{display:none !important}
 .letter-card{background:#1e1a16;border-radius:16px;padding:24px 20px;margin-bottom:16px;border-left:4px solid #ff9800}
-.letter-card.electro{border-left-color:#2196f3}
 .letter-card.water{border-left-color:#4caf50}
 .letter-card.heating{border-left-color:#ff5722}
 .letter-header{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #4a4540}
 .letter-header h3{font-size:16px;margin-bottom:8px;color:#ff9800}
-.letter-card.electro .letter-header h3{color:#2196f3}
 .letter-card.water .letter-header h3{color:#4caf50}
 .letter-card.heating .letter-header h3{color:#ff5722}
 .letter-meta{font-size:13px;color:#b0a8a0;line-height:1.6}
@@ -63,7 +59,6 @@ input.error{border-color:#ff6b6b;background:#3a2020}
 <body>
 <div class="container">
 
-<!-- ==================== ЭКРАН 1: ФОРМА ==================== -->
 <div id="formScreen">
   <div class="header">
     <h1>📊 Показания счётчиков</h1>
@@ -85,31 +80,19 @@ input.error{border-color:#ff6b6b;background:#3a2020}
     </div>
 
     <div class="form-group">
-      <label class="form-label">Показания счётчиков <span class="hint">(заполните только те, которые есть у вас — хотя бы одно обязательно)</span></label>
+      <label class="form-label">Показания счётчиков <span style="color:#888;font-weight:400;font-size:12px;margin-left:4px">(заполните только те, которые есть у вас — хотя бы одно обязательно)</span></label>
       <div class="meters-grid">
         <div class="meter-item">
-          <label>ХВС (холодная вода), м³ <span class="hint">обычно синий счётчик</span></label>
+          <label>ХВС (холодная вода), м³</label>
           <input type="text" id="hvs" placeholder="Например: 123,456" inputmode="decimal">
         </div>
         <div class="meter-item">
-          <label>ГВС (горячая вода), м³ <span class="hint">обычно красный счётчик</span></label>
+          <label>ГВС (горячая вода), м³</label>
           <input type="text" id="gvs" placeholder="Например: 98,765" inputmode="decimal">
         </div>
         <div class="meter-item">
-          <label>Отопление, Гкал <span class="hint">если есть индивидуальный счётчик</span></label>
+          <label>Отопление, Гкал</label>
           <input type="text" id="otop" placeholder="Например: 1,234" inputmode="decimal">
-        </div>
-        <div class="meter-item">
-          <label>Электричество Т1 (день), кВт·ч <span class="hint">тариф «день»</span></label>
-          <input type="text" id="t1" placeholder="Например: 1234,56" inputmode="decimal">
-        </div>
-        <div class="meter-item">
-          <label>Электричество Т2 (ночь), кВт·ч <span class="hint">тариф «ночь»</span></label>
-          <input type="text" id="t2" placeholder="Например: 567,89" inputmode="decimal">
-        </div>
-        <div class="meter-item">
-          <label>Электричество Т3, кВт·ч <span class="hint">пиковая зона (если есть)</span></label>
-          <input type="text" id="t3" placeholder="Например: 123,45" inputmode="decimal">
         </div>
       </div>
       <div class="error-msg" id="errMeters">Заполните хотя бы одно поле показаний</div>
@@ -119,7 +102,6 @@ input.error{border-color:#ff6b6b;background:#3a2020}
   </div>
 </div>
 
-<!-- ==================== ЭКРАН 2: РЕЗУЛЬТАТ ==================== -->
 <div id="resultScreen" class="hidden">
   <div class="header">
     <h1>Ваши письма // Фитаревская 15к2</h1>
@@ -141,29 +123,17 @@ input.error{border-color:#ff6b6b;background:#3a2020}
 </div>
 
 <script>
-// =====================================================================
-// КОНФИГ — всё настраивается здесь
-// =====================================================================
-
 const TOTAL_FLATS = 168;
 const ADDRESS = 'г. Москва, ул. Фитаревская, д. 15, корп. 2';
 
-// Адреса получателей — замените на реальные
-const EMAIL_ELECTRO = '[ВСТАВИТЬ EMAIL]';       // Мосэнерго / Мосэнергосбыт
-const EMAIL_ZHILISHNIK = '[ВСТАВИТЬ EMAIL]';    // ГБУ «Жилищник района Коммунарка»
-const EMAIL_USADBA = '[ВСТАВИТЬ EMAIL]';        // Усадьба Суханово
+const EMAIL_ZHILISHNIK = 'locker.ukr@gmail.com'; /*'GZRK-schetkommunarka@tinao.mos.ru';*/
+const EMAIL_USADBA = 'info@usuhanovo.ru';
 
 const RECIPIENT_NAMES = {
-  electro: 'Мосэнерго / Мосэнергосбыт',
   water: 'ГБУ «Жилищник района Коммунарка»',
   heating: 'Усадьба Суханово'
 };
 
-// =====================================================================
-// ИНИЦИАЛИЗАЦИЯ
-// =====================================================================
-
-// Заполняем список квартир
 const flatSel = document.getElementById('flat');
 for (let i = 1; i <= TOTAL_FLATS; i++) {
   const o = document.createElement('option');
@@ -172,42 +142,31 @@ for (let i = 1; i <= TOTAL_FLATS; i++) {
   flatSel.appendChild(o);
 }
 
-// Дата по умолчанию — сегодня
 const today = new Date();
 const yyyy = today.getFullYear();
 const mm = String(today.getMonth() + 1).padStart(2, '0');
 const dd = String(today.getDate()).padStart(2, '0');
 document.getElementById('readDate').value = yyyy + '-' + mm + '-' + dd;
 
-// Форматирование даты для отображения
 function formatDateRu(dateStr) {
   if (!dateStr) return '—';
   const parts = dateStr.split('-');
   return parts[2] + '.' + parts[1] + '.' + parts[0];
 }
 
-// =====================================================================
-// ВАЛИДАЦИЯ ПОЛЕЙ ПОКАЗАНИЙ
-// =====================================================================
-
-const meterFields = ['hvs', 'gvs', 'otop', 't1', 't2', 't3'];
+const meterFields = ['hvs', 'gvs', 'otop'];
 
 meterFields.forEach(function(id) {
   const input = document.getElementById(id);
   
-  // Автоматическая замена точки на запятую
   input.addEventListener('input', function() {
     let val = this.value;
-    // Заменяем точку на запятую
     val = val.replace(/\./g, ',');
-    // Оставляем только цифры и одну запятую
     val = val.replace(/[^0-9,]/g, '');
-    // Только одна запятая
     const parts = val.split(',');
     if (parts.length > 2) {
       val = parts[0] + ',' + parts.slice(1).join('');
     }
-    // Ограничение: макс 8 символов до запятой, 3 после
     if (parts[0] && parts[0].length > 8) {
       parts[0] = parts[0].substring(0, 8);
     }
@@ -229,7 +188,6 @@ function validateForm() {
   const date = document.getElementById('readDate').value;
   const btn = document.getElementById('submitBtn');
   
-  // Проверяем, что хотя бы одно поле показаний заполнено
   let hasMeters = false;
   meterFields.forEach(function(id) {
     if (document.getElementById(id).value.trim()) hasMeters = true;
@@ -241,10 +199,6 @@ function validateForm() {
     btn.disabled = false;
   }
 }
-
-// =====================================================================
-// ГЕНЕРАЦИЯ ПИСЕМ
-// =====================================================================
 
 function generateLetters() {
   const flat = document.getElementById('flat').value;
@@ -265,12 +219,8 @@ function generateLetters() {
   const hvs = document.getElementById('hvs').value.trim();
   const gvs = document.getElementById('gvs').value.trim();
   const otop = document.getElementById('otop').value.trim();
-  const t1 = document.getElementById('t1').value.trim();
-  const t2 = document.getElementById('t2').value.trim();
-  const t3 = document.getElementById('t3').value.trim();
   
-  // Проверяем, что хотя бы одно поле заполнено
-  if (!hvs && !gvs && !otop && !t1 && !t2 && !t3) {
+  if (!hvs && !gvs && !otop) {
     document.getElementById('errMeters').classList.add('show');
     return;
   }
@@ -278,27 +228,6 @@ function generateLetters() {
   const dateRu = formatDateRu(date);
   const letters = [];
   
-  // Письмо 1 — Электроэнергия (если есть Т1, Т2 или Т3)
-  if (t1 || t2 || t3) {
-    let body = 'Здравствуйте!\n\nПрошу принять показания электросчётчика по квартире №' + flat + ' (' + ADDRESS + ') на ' + dateRu + ':\n\n';
-    if (t1) body += 'Т1 (день): ' + t1 + ' кВт·ч\n';
-    if (t2) body += 'Т2 (ночь): ' + t2 + ' кВт·ч\n';
-    if (t3) body += 'Т3: ' + t3 + ' кВт·ч\n';
-    body += '\nДата: ' + dateRu;
-    
-    const subject = 'Показания электросчётчика, кв. ' + flat + ', ул. Фитаревская, д. 15, корп. 2';
-    
-    letters.push({
-      type: 'electro',
-      title: 'Письмо 1. Электроэнергия',
-      recipient: RECIPIENT_NAMES.electro,
-      email: EMAIL_ELECTRO,
-      subject: subject,
-      body: body
-    });
-  }
-  
-  // Письмо 2 — Вода (если есть ХВС или ГВС)
   if (hvs || gvs) {
     let body = 'Здравствуйте!\n\nПрошу принять показания счётчиков воды по квартире №' + flat + ' (' + ADDRESS + ') на ' + dateRu + ':\n\n';
     if (hvs) body += 'ХВС (холодная вода): ' + hvs + ' м³\n';
@@ -309,7 +238,7 @@ function generateLetters() {
     
     letters.push({
       type: 'water',
-      title: 'Письмо 2. Вода (ХВС, ГВС)',
+      title: 'Письмо 1. Вода (ХВС, ГВС)',
       recipient: RECIPIENT_NAMES.water,
       email: EMAIL_ZHILISHNIK,
       subject: subject,
@@ -317,7 +246,6 @@ function generateLetters() {
     });
   }
   
-  // Письмо 3 — Отопление и ГВС (если есть Отопление или ГВС)
   if (otop || gvs) {
     let body = 'Здравствуйте!\n\nПрошу принять показания счётчиков по квартире №' + flat + ' (' + ADDRESS + ') на ' + dateRu + ':\n\n';
     if (otop) body += 'Отопление: ' + otop + ' Гкал\n';
@@ -328,7 +256,7 @@ function generateLetters() {
     
     letters.push({
       type: 'heating',
-      title: 'Письмо 3. Отопление и ГВС',
+      title: 'Письмо 2. Отопление и ГВС',
       recipient: RECIPIENT_NAMES.heating,
       email: EMAIL_USADBA,
       subject: subject,
@@ -336,7 +264,6 @@ function generateLetters() {
     });
   }
   
-  // Отображаем письма
   const container = document.getElementById('lettersContainer');
   container.innerHTML = '';
   
@@ -362,15 +289,10 @@ function generateLetters() {
     container.appendChild(card);
   });
   
-  // Переключаем экран
   document.getElementById('formScreen').classList.add('hidden');
   document.getElementById('resultScreen').classList.remove('hidden');
   window.scrollTo(0, 0);
 }
-
-// =====================================================================
-// КОПИРОВАНИЕ ТЕКСТА ПИСЬМА
-// =====================================================================
 
 function copyLetter(index) {
   const text = document.getElementById('letterText' + index).textContent;
@@ -407,10 +329,6 @@ function copyLetter(index) {
     fail();
   }
 }
-
-// =====================================================================
-// НАВИГАЦИЯ
-// =====================================================================
 
 function goBack() {
   document.getElementById('resultScreen').classList.add('hidden');
